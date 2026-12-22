@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABHI~LIVE | ProGamer Nicknames</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #0b0e17; color: #fff; min-height: 100vh; padding: 24px 16px 60px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .brand-title {
+      font-size: 2.5rem; font-weight: 800; letter-spacing: 2px;
+      background: linear-gradient(90deg, #00f2fe, #4facfe, #a855f7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    header h1 { font-size: 1.35rem; color: #e2e8f0; margin-bottom: 8px; }
+    header p { color: #9aa4bf; font-size: 0.95rem; margin-bottom: 14px; }
+    .insta-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px;
+      border-radius: 999px; text-decoration: none; font-size: 0.9rem; font-weight: 700; color: #fff;
+      background: linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+    .panel {
+      background: #141926; border: 1px solid #262f45; border-radius: 16px;
+      padding: 18px; margin-bottom: 20px;
+    }
+    .search-box {
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid #2e3852;
+      background: #0d111b; color: #fff; font-size: 1rem; outline: none; margin-bottom: 12px;
+    }
+    .search-box:focus { border-color: #00f2fe; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .filter-btn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid #2e3852;
+      background: #0d111b; color: #cfd6e6; cursor: pointer; font-size: 0.9rem;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(90deg, #00f2fe, #4facfe); color: #08101c; border-color: transparent; font-weight: 700;
+    }
+    .panel h2 { font-size: 1.1rem; color: #00f2fe; margin-bottom: 12px; }
+    .upload-form { display: grid; grid-template-columns: 1fr 170px 140px; gap: 10px; }
+    .upload-form input, .upload-form select {
+      padding: 12px 14px; border-radius: 10px; border: 1px solid #2e3852;
+      background: #0d111b; color: #fff; font-size: 0.95rem; outline: none;
+    }
+    .upload-btn {
+      padding: 12px 16px; border: none; border-radius: 10px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7); color: #fff; font-weight: 700; cursor: pointer;
+    }
+    .stats { display: flex; justify-content: space-between; color: #8f9bb8; font-size: 0.9rem; margin-bottom: 12px; padding: 0 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .card {
+      background: #141926; border: 1px solid #262f45; border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card:hover { border-color: #00f2fe; }
+    .nick-text { font-size: 1.15rem; font-weight: 600; color: #f8fafc; text-align: center; word-break: break-word; padding: 6px 4px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: #1e263b; color: #93c5fd; }
+    .copy-btn { padding: 6px 12px; border: none; border-radius: 8px; background: #00f2fe; color: #09111e; font-weight: 700; cursor: pointer; }
+    #toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-weight: 700; display: none; z-index: 999;
+    }
+    @media (max-width: 700px) { .upload-form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-title">ABHI~LIVE</div>
+      <h1>ProGamer Nicknames</h1>
+      <p>Stylish gaming names search karein, 1 click mein copy karein, ya naya name add karein.</p>
+      <a class="insta-btn" href="https://www.instagram.com/a.p.k.__azamghar__01" target="_blank" rel="noopener noreferrer">
+        Instagram: @a.p.k.__azamghar__01
+      </a>
+    </header>
+
+    <div class="panel">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search nickname (Viper, King, Ghost, Sniper...)" />
+      <div class="filters">
+        <button class="filter-btn active" data-cat="All">All</button>
+        <button class="filter-btn" data-cat="Pro">Pro</button>
+        <button class="filter-btn" data-cat="Stylish">Stylish</button>
+        <button class="filter-btn" data-cat="Attitude">Attitude</button>
+        <button class="filter-btn" data-cat="Sniper">Sniper</button>
+        <button class="filter-btn" data-cat="Clan">Clan</button>
+        <button class="filter-btn" data-cat="Symbols">Symbols</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Apna Gaming Name Upload Karein</h2>
+      <form class="upload-form" id="addForm">
+        <input type="text" id="newNick" placeholder="Naya gaming name likhein (jaise: Viper_OP)" required maxlength="40" />
+        <select id="newCat">
+          <option value="Pro">Pro</option>
+          <option value="Stylish">Stylish</option>
+          <option value="Attitude">Attitude</option>
+          <option value="Sniper">Sniper</option>
+          <option value="Clan">Clan</option>
+          <option value="Symbols">Symbols</option>
+        </select>
+        <button type="submit" class="upload-btn">Upload</button>
+      </form>
+    </div>
+
+    <div class="stats">
+      <span id="countText">0 names</span>
+      <span>1-click Copy</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="toast">Copied!</div>
+
+  <script>
+    const defaultNames = [
+      { name: "Pro*Player", cat: "Pro" },
+      { name: "ShadowStrike", cat: "Pro" },
+      { name: "[VEX] Nova", cat: "Pro" },
+      { name: "ApexLegend", cat: "Pro" },
+      { name: "DarkKnight", cat: "Pro" },
+      { name: "PhantomX", cat: "Pro" },
+      { name: "StormBreaker", cat: "Pro" },
+      { name: "CyberWolf_99", cat: "Pro" },
+      { name: "ZeroMercy", cat: "Pro" },
+      { name: "VortexKing", cat: "Pro" },
+
+      { name: "DarkAngel", cat: "Stylish" },
+      { name: "LEGEND_X", cat: "Stylish" },
+      { name: "[Night] Fury", cat: "Stylish" },
+      { name: "SilentKiller", cat: "Stylish" },
+      { name: "GhostRider", cat: "Stylish" },
+      { name: "Slayer_Pro", cat: "Stylish" },
+      { name: "[Black] Viper", cat: "Stylish" },
+      { name: "MR.SAVAGE", cat: "Stylish" },
+      { name: "NeonBlaze", cat: "Stylish" },
+      { name: "FrostByte", cat: "Stylish" },
+
+      { name: "NoMercy", cat: "Attitude" },
+      { name: "BadBoy_OP", cat: "Attitude" },
+      { name: "NotYourType", cat: "Attitude" },
+      { name: "SoloKing", cat: "Attitude" },
+      { name: "DontMess", cat: "Attitude" },
+      { name: "[BOSS] Mode", cat: "Attitude" },
+      { name: "Unstoppable", cat: "Attitude" },
+      { name: "FearLess", cat: "Attitude" },
+      { name: "ToxicLegend", cat: "Attitude" },
+      { name: "I.AM.KING", cat: "Attitude" },
+
+      { name: "OneShot", cat: "Sniper" },
+      { name: "HeadShotKing", cat: "Sniper" },
+      { name: "SniperX", cat: "Sniper" },
+      { name: "SilentScope", cat: "Sniper" },
+      { name: "[AWM] God", cat: "Sniper" },
+      { name: "NoScopePro", cat: "Sniper" },
+      { name: "DeadEye", cat: "Sniper" },
+      { name: "LongShot", cat: "Sniper" },
+      { name: "ScopeMaster", cat: "Sniper" },
+      { name: "RapidFire", cat: "Sniper" },
+
+      { name: "DARK SQUAD", cat: "Clan" },
+      { name: "[ALPHA] Team", cat: "Clan" },
+      { name: "BloodLine", cat: "Clan" },
+      { name: "TEAM TITANS", cat: "Clan" },
+      { name: "ShadowArmy", cat: "Clan" },
+      { name: "[STORM] Clan", cat: "Clan" },
+      { name: "EliteForce", cat: "Clan" },
+      { name: "NightHawks", cat: "Clan" },
+      { name: "FireSquad", cat: "Clan" },
+      { name: "ApexCrew", cat: "Clan" },
+
+      { name: "*Demon*", cat: "Symbols" },
+      { name: "<<LEGEND>>", cat: "Symbols" },
+      { name: "-[Silent]-", cat: "Symbols" },
+      { name: "[=] Mr.Pro", cat: "Symbols" },
+      { name: "o.o Venom o.o", cat: "Symbols" },
+      { name: "xX_Viper_Xx", cat: "Symbols" },
+      { name: "<FIRE>", cat: "Symbols" },
+      { name: "/X\\ Hunter", cat: "Symbols" },
+      { name: "~Ninja~", cat: "Symbols" },
+      { name: "::GHOST::", cat: "Symbols" }
+    ];
+
+    let customNames = [];
+    try { customNames = JSON.parse(localStorage.getItem("abhi_live_names") || "[]"); } catch (e) {}
+
+    let activeCat = "All";
+    const grid = document.getElementById("grid");
+    const searchInput = document.getElementById("searchInput");
+    const countText = document.getElementById("countText");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { toast.style.display = "none"; }, 1600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied: " + text)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Copied: " + text);
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const all = [...customNames, ...defaultNames];
+      const list = all.filter((item) => {
+        const okCat = activeCat === "All" || item.cat === activeCat;
+        const okText = item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return okCat && okText;
+      });
+
+      countText.textContent = `Showing ${list.length} of ${all.length} names`;
+      grid.innerHTML = list.map((item) => `
+        <div class="card">
+          <div class="nick-text">${item.name}</div>
+          <div class="card-footer">
+            <span class="badge">${item.cat}</span>
+            <button class="copy-btn" type="button" onclick="copyText('${item.name.replace(/'/g, "\\'")}')">Copy</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+
+    document.getElementById("addForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nickEl = document.getElementById("newNick");
+      const catEl = document.getElementById("newCat");
+      const val = nickEl.value.trim();
+      if (!val) return;
+      customNames.unshift({ name: val, cat: catEl.value });
+      try { localStorage.setItem("abhi_live_names", JSON.stringify(customNames)); } catch (err) {}
+      nickEl.value = "";
+      activeCat = "All";
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b.dataset.cat === "All"));
+      searchInput.value = "";
+      render();
+      showToast("Name uploaded!");
+    });
+
+    render();
+  </script>
+</body>
+</html>
